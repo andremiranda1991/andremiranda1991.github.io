@@ -91,6 +91,25 @@ header.scrolled{background:rgba(16,20,28,.92);backdrop-filter:blur(12px);-webkit
 
 /* hero visual — ecrã único que alterna entre os três serviços */
 .visual{position:relative;width:100%;max-width:600px;margin-left:auto;container-type:inline-size}
+.v-scene{position:relative;perspective:1600px;perspective-origin:50% 40%;padding:4cqw 0 2cqw}
+.v-3d{--rx:7deg;--ry:-16deg;position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .9s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.v-3d.tilting{transition:transform .25s ease-out}
+.v-orb{position:absolute;width:44cqw;aspect-ratio:1;right:-10cqw;top:-12cqw;border-radius:50%;transform:translateZ(-160px);background:radial-gradient(circle at 32% 28%,#f3e2bb 0%,#c9a96e 38%,#7d5f2c 78%,#4a3818 100%);box-shadow:0 0 12cqw rgba(201,169,110,.35);opacity:.9}
+.v-ring{position:absolute;width:30cqw;aspect-ratio:1;left:-16cqw;bottom:-2cqw;border-radius:50%;border:1.6cqw solid transparent;background:linear-gradient(#0000,#0000) padding-box,conic-gradient(from 200deg,#f3e2bb,#a8864a,#4a3818,#c9a96e,#f3e2bb) border-box;transform:translateZ(-90px) rotateX(62deg);opacity:.85}
+.v-frame{transform:translateZ(0)}
+.v-sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) var(--sx,45%),transparent calc(var(--sx,45%) + 18%));mix-blend-mode:soft-light;z-index:5}
+.v-edge{position:absolute;inset:0;border-radius:2.8cqw;transform:translateZ(-14px);background:#2a2f3b;box-shadow:0 0 0 1px rgba(255,255,255,.04)}
+.v-pop{position:absolute;right:-5cqw;bottom:8cqw;transform:translateZ(120px);background:rgba(255,255,255,.96);color:var(--ink);border-radius:2.4cqw;padding:2cqw 2.6cqw;display:flex;align-items:center;gap:1.8cqw;box-shadow:0 5cqw 10cqw -3cqw rgba(0,0,0,.6);white-space:nowrap}
+.v-pop .ic{width:5cqw;height:5cqw;border-radius:50%;background:var(--gold);display:grid;place-items:center}
+.v-pop .ic svg{width:2.4cqw;height:2.4cqw;color:var(--ink)}
+.v-pop b{display:block;font:600 1.8cqw/1.2 var(--sans)}
+.v-pop small{display:block;font:400 1.45cqw/1.2 var(--sans);color:#8a8f99}
+.v-pop2{left:-9cqw;right:auto;bottom:auto;top:63cqw;transform:translateZ(80px)}
+.v-pop2 .ic{background:var(--ink)}.v-pop2 .ic svg{color:var(--gold)}
+.v-floor{height:6cqw;margin:-1cqw 8cqw 0;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.55),transparent 70%);filter:blur(1.5cqw)}
+@media (prefers-reduced-motion:no-preference){.v-pop{animation:popf 6s ease-in-out infinite}.v-pop2{animation-delay:-3s}}
+@media (max-width:560px){.v-3d{--rx:5deg;--ry:-9deg}.v-pop2{display:none}.v-pop{right:1cqw;bottom:4cqw}.v-orb{right:-3cqw;top:-6cqw;width:34cqw}.v-ring{display:none}}
+@keyframes popf{50%{margin-top:-1.2cqw;margin-bottom:1.2cqw}}
 .v-glow{position:absolute;width:90cqw;height:90cqw;left:5cqw;top:-8cqw;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,.2),transparent 62%);filter:blur(2cqw);pointer-events:none}
 .v-frame{position:relative;background:#faf8f3;border-radius:2.8cqw;overflow:hidden;box-shadow:0 8cqw 16cqw -5cqw rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.07)}
 .v-bar{height:6cqw;background:#ece8df;display:flex;align-items:center;gap:1.2cqw;padding:0 2.6cqw}
@@ -551,7 +570,13 @@ footer{background:#0b0e14;color:var(--muted-light);padding:44px 0;font-size:.85r
 
     <div class="visual">
       <div class="v-glow" aria-hidden="true"></div>
-      <div class="v-frame" aria-hidden="true">
+      <div class="v-scene" aria-hidden="true">
+      <div class="v-3d">
+      <div class="v-orb"></div>
+      <div class="v-ring"></div>
+      <div class="v-edge"></div>
+      <div class="v-frame">
+        <div class="v-sheen"></div>
         <div class="v-bar"><i></i><i></i><i></i><span class="v-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="vurl">asuamarca.pt</span></span></div>
         <div class="v-stage">
           <div class="scr s1 on">
@@ -585,6 +610,11 @@ footer{background:#0b0e14;color:var(--muted-light);padding:44px 0;font-size:.85r
             </div>
           </div>
         </div>
+      </div>
+      <div class="v-pop v-pop2"><span class="ic"><svg><use href="#i-ads"/></svg></span><div><b>Campanha ativa</b><small>Público local</small></div></div>
+      <div class="v-pop"><span class="ic"><svg><use href="#i-mail"/></svg></span><div><b>Novo pedido de orçamento</b><small>agora mesmo</small></div></div>
+      </div>
+      <div class="v-floor"></div>
       </div>
       <div class="v-tabs" role="tablist" aria-label="Exemplos de serviços">
         <button class="on" data-i="0" data-url="asuamarca.pt"><svg><use href="#i-web"/></svg>Website<i></i></button>
@@ -987,6 +1017,23 @@ footer{background:#0b0e14;color:var(--muted-light);padding:44px 0;font-size:.85r
     v.addEventListener('mouseenter',function(){v.classList.add('paused')});
     v.addEventListener('mouseleave',function(){v.classList.remove('paused')});
     loop();
+  })();
+
+  (function(){
+    var hero=document.querySelector('.hero'), d=document.querySelector('.v-3d'); if(!hero||!d) return;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!window.matchMedia('(hover:hover)').matches) return;
+    var raf;
+    hero.addEventListener('mousemove',function(e){
+      var r=hero.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      cancelAnimationFrame(raf);
+      raf=requestAnimationFrame(function(){
+        d.classList.add('tilting');
+        d.style.setProperty('--ry',(-16+x*18).toFixed(2)+'deg');
+        d.style.setProperty('--rx',(7-y*12).toFixed(2)+'deg');
+        d.style.setProperty('--sx',(45+x*40).toFixed(1)+'%');
+      });
+    });
+    hero.addEventListener('mouseleave',function(){d.classList.remove('tilting');d.style.removeProperty('--ry');d.style.removeProperty('--rx');d.style.removeProperty('--sx')});
   })();
 
   document.getElementById('ano').textContent=new Date().getFullYear();
