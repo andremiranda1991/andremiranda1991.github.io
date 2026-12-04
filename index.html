@@ -343,14 +343,31 @@ header.scrolled{background:rgba(16,20,28,.92);backdrop-filter:blur(12px);-webkit
 .pk-note svg{width:17px;height:17px;color:var(--gold-deep)}
 
 /* faq */
-.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
-details{border-bottom:1px solid var(--line)}
-details:first-child{border-top:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;padding:26px 50px 26px 0;font-family:var(--serif);font-size:1.4rem;position:relative}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}
+.faq-side{position:sticky;top:110px}
+.faq-card{margin-top:36px;background:var(--ink);color:#fff;border-radius:var(--r);padding:30px 30px 28px;position:relative;overflow:hidden}
+.faq-card::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;right:-140px;top:-150px;background:radial-gradient(circle,rgba(201,169,110,.2),transparent 65%)}
+.faq-card h3{font-size:1.5rem;position:relative}
+.faq-card p{color:var(--muted-light);font-size:.9rem;margin:8px 0 22px;position:relative}
+.faq-card .btn{position:relative;padding:12px 22px}
+.faq-card a.mail{display:block;margin-top:16px;font-size:.84rem;color:var(--muted-light);position:relative}
+.faq-card a.mail:hover{color:var(--gold)}
+.faq-list{display:grid;gap:12px}
+details{background:#fff;border:1px solid var(--line);border-radius:var(--r);transition:border-color .3s,box-shadow .3s}
+details:hover{border-color:#ddd2bc}
+details[open]{border-color:#d9cba9;box-shadow:0 24px 40px -30px rgba(16,20,28,.3)}
+summary{list-style:none;cursor:pointer;padding:22px 70px 22px 26px;font-family:var(--serif);font-size:1.35rem;line-height:1.25;position:relative;display:flex;gap:16px;align-items:baseline}
+summary b{font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.14em;color:var(--gold-deep);flex:none}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;border-right:1px solid var(--gold-deep);border-bottom:1px solid var(--gold-deep);transform:translateY(-70%) rotate(45deg);transition:transform .3s}
-details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
-details p{color:var(--muted);padding:0 40px 28px 0;font-size:.97rem}
+summary::before,summary::after{content:"";position:absolute;right:30px;top:50%;width:14px;height:1.5px;background:var(--ink);transition:transform .3s}
+summary::after{transform:rotate(90deg)}
+summary{--c:0}
+summary i{position:absolute;right:18px;top:50%;width:38px;height:38px;margin-top:-19px;border-radius:50%;border:1px solid var(--line);transition:background .3s,border-color .3s}
+details[open] summary i{background:var(--ink);border-color:var(--ink)}
+details[open] summary::before,details[open] summary::after{background:var(--gold)}
+details[open] summary::after{transform:rotate(0)}
+summary::before,summary::after{z-index:1;right:30px}
+details p{color:var(--muted);padding:0 30px 26px 62px;font-size:.96rem}
 
 /* contact */
 .contact{background:var(--ink);color:#fff;position:relative;overflow:hidden}
@@ -414,6 +431,7 @@ footer{background:#0b0e14;color:var(--muted-light);padding:44px 0;font-size:.85r
   body.menu-open .menu-btn span:first-child{transform:translateY(3.75px) rotate(45deg)}
   body.menu-open .menu-btn span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
   .aud-grid,.why-list{grid-template-columns:1fr}
+  .faq-side{position:static}
 }
 @media (max-width:560px){
   section{padding:88px 0}
@@ -423,6 +441,8 @@ footer{background:#0b0e14;color:var(--muted-light);padding:44px 0;font-size:.85r
   .p-cta{padding:26px 24px}
   .f-row{grid-template-columns:1fr}
   form{padding:30px 24px}
+  summary{font-size:1.2rem;padding:20px 64px 20px 20px;gap:12px}
+  details p{padding:0 22px 22px 20px}
   .aud{padding:38px 28px}.service{padding:40px 28px}.pk{padding:40px 28px}
   .brand-name small{display:none}
 }
@@ -785,17 +805,25 @@ footer{background:#0b0e14;color:var(--muted-light);padding:44px 0;font-size:.85r
 <!-- FAQ -->
 <section id="faq">
   <div class="wrap faq-grid">
-    <div class="reveal">
+    <div class="faq-side reveal">
       <span class="eyebrow">Perguntas frequentes</span>
       <h2>Antes de <em>avançar</em>.</h2>
-      <p class="lead">Não encontra a sua pergunta? Envie-me uma mensagem — respondo com todo o gosto.</p>
+      <p class="lead">As dúvidas mais comuns de quem está a pensar dar o próximo passo.</p>
+      <div class="faq-card">
+        <h3>Tem outra pergunta?</h3>
+        <p>Envie-me uma mensagem. Respondo em 24 horas úteis, sem compromisso.</p>
+        <a href="#contacto" class="btn btn-gold">Fazer uma pergunta <svg><use href="#i-arrow"/></svg></a>
+        <a href="mailto:ruiandre17@gmail.com" class="mail">ou escreva para ruiandre17@gmail.com</a>
+      </div>
     </div>
-    <div class="reveal">
-      <details open><summary>Quanto tempo demora a fazer um site?</summary><p>Um site de uma página fica normalmente pronto em uma a duas semanas. Sites com várias páginas ou loja online demoram mais. O prazo exato fica escrito na proposta, depois de receber os seus textos e imagens.</p></details>
-      <details><summary>O site e as contas ficam em meu nome?</summary><p>Sim. O domínio, o site, as redes sociais e as contas de publicidade ficam registados em seu nome. Se um dia decidir mudar de fornecedor, leva tudo consigo.</p></details>
-      <details><summary>Preciso de ter textos e fotografias prontos?</summary><p>Ajuda, mas não é obrigatório. Posso ajudar a escrever os textos e a escolher imagens adequadas, ou orientar uma sessão fotográfica se for necessário.</p></details>
-      <details><summary>Quanto devo investir em publicidade?</summary><p>Depende do objetivo e da zona onde quer chegar. É possível começar com valores modestos e aumentar à medida que os resultados aparecem. O valor dos anúncios é pago diretamente às plataformas e é sempre o cliente que decide.</p></details>
-      <details><summary>É possível trabalharmos à distância?</summary><p>Sim. Trabalho com clientes de todo o país por videochamada, telefone e e-mail, e sempre que fizer sentido podemos combinar uma reunião presencial.</p></details>
+    <div class="faq-list reveal">
+      <details name="faq" open><summary><b>01</b>Quanto tempo demora a fazer um site?<i></i></summary><p>Um site de uma página fica normalmente pronto em uma a duas semanas. Sites com várias páginas ou loja online demoram mais. O prazo exato fica escrito na proposta, depois de receber os seus textos e imagens.</p></details>
+      <details name="faq"><summary><b>02</b>Quanto custa um site?<i></i></summary><p>Depende do número de páginas e do que o site precisa de fazer. Depois de uma conversa curta, recebe um orçamento gratuito com o preço final por escrito, antes de começarmos. Sem custos escondidos.</p></details>
+      <details name="faq"><summary><b>03</b>O site e as contas ficam em meu nome?<i></i></summary><p>Sim. O domínio, o site, as redes sociais e as contas de publicidade ficam registados em seu nome. Se um dia decidir mudar de fornecedor, leva tudo consigo.</p></details>
+      <details name="faq"><summary><b>04</b>Preciso de ter textos e fotografias prontos?<i></i></summary><p>Ajuda, mas não é obrigatório. Posso ajudar a escrever os textos e a escolher imagens adequadas, ou orientar uma sessão fotográfica se for necessário.</p></details>
+      <details name="faq"><summary><b>05</b>E se precisar de alterações depois do lançamento?<i></i></summary><p>Explico-lhe como fazer as atualizações simples sozinho. Para o resto, pode pedir-me alterações pontuais ou optar por um plano de manutenção.</p></details>
+      <details name="faq"><summary><b>06</b>Quanto devo investir em publicidade?<i></i></summary><p>Depende do objetivo e da zona onde quer chegar. É possível começar com valores modestos e aumentar à medida que os resultados aparecem. O valor dos anúncios é pago diretamente às plataformas e é sempre o cliente que decide.</p></details>
+      <details name="faq"><summary><b>07</b>É possível trabalharmos à distância?<i></i></summary><p>Sim. Trabalho com clientes de todo o país por videochamada, telefone e e-mail, e sempre que fizer sentido podemos combinar uma reunião presencial.</p></details>
     </div>
   </div>
 </section>
