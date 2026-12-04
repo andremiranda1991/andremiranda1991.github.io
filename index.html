@@ -200,10 +200,15 @@ header.scrolled{background:rgba(16,20,28,.92);backdrop-filter:blur(12px);-webkit
 /* why */
 .why{background:var(--ink);color:#fff;position:relative;overflow:hidden}
 .why::before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,.09),transparent 65%);right:-200px;top:-200px}
-.why-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;position:relative}
+.why-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;position:relative;align-items:center}
 .why .eyebrow{color:var(--gold)}
 .why .lead{color:var(--muted-light)}
-.quote{margin-top:44px;padding:30px 0 0;border-top:1px solid var(--line-dark);font-family:var(--serif);font-size:1.55rem;font-style:italic;line-height:1.35;color:#e9e4d9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.stats div{border-left:1px solid var(--line-dark);padding-left:18px}
+.stats strong{display:block;font-variant-numeric:lining-nums;font-family:var(--serif);font-weight:500;font-size:2.6rem;line-height:1;color:var(--gold)}
+.stats span{display:block;margin-top:8px;font-size:.82rem;line-height:1.4;color:var(--muted-light)}
+@media (max-width:560px){.stats{gap:14px}.stats strong{font-size:2.1rem}.stats div{padding-left:12px}}
+.quote{margin-top:40px;padding:30px 0 0;border-top:1px solid var(--line-dark);font-family:var(--serif);font-size:1.55rem;font-style:italic;line-height:1.35;color:#e9e4d9}
 .quote small{display:block;font-family:var(--sans);font-style:normal;font-size:.8rem;color:var(--muted-light);margin-top:16px;letter-spacing:.06em}
 .why-list{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-dark);border:1px solid var(--line-dark);border-radius:var(--r);overflow:hidden}
 .why-item{background:var(--ink-2);padding:36px 32px}
@@ -536,15 +541,17 @@ footer{background:#0b0e14;color:var(--muted-light);padding:44px 0;font-size:.85r
   <div class="wrap why-grid">
     <div class="reveal">
       <span class="eyebrow">Porquê trabalhar comigo</span>
-      <h2>Rigor técnico com <em>trato pessoal</em>.</h2>
-      <p class="lead">Sou técnico de sistemas e tecnologias da informação e trabalho na criação e manutenção de sites institucionais e páginas de eventos. Antes disso, passei mais de 15 anos a acompanhar clientes e a cumprir prazos na indústria. Junto as duas coisas: tecnologia bem feita e compromisso com quem confia em mim.</p>
-      <div class="quote">“Cada projeto é tratado como se fosse o meu próprio negócio.”<small>— Rui André Miranda</small></div>
+      <h2>Conhecimento técnico, <em>atenção pessoal</em>.</h2>
+      <p class="lead">Sou técnico de sistemas e tecnologias da informação e trabalho todos os dias na criação e manutenção de sites institucionais e páginas de eventos, projetos onde o rigor não é opcional.</p>
+      <p class="lead" style="margin-top:16px">Antes disso, passei mais de 15 anos a lidar com clientes e prazos exigentes na indústria. Foi aí que aprendi o que mais conta: responder depressa, cumprir o combinado e explicar tudo sem complicar.</p>
+      <div class="stats"><div><strong>15+</strong><span>anos a trabalhar com clientes</span></div><div><strong>1</strong><span>interlocutor, do início ao fim</span></div><div><strong>100%</strong><span>do site e das contas em seu nome</span></div></div>
+      <div class="quote">“Trato cada projeto como se fosse o meu próprio negócio.”<small>— Rui André Miranda</small></div>
     </div>
     <div class="why-list reveal">
-      <div class="why-item"><svg><use href="#i-user"/></svg><h3>Fala sempre comigo</h3><p>Sem intermediários nem atendimento por turnos: um único contacto do início ao fim.</p></div>
-      <div class="why-item"><svg><use href="#i-key"/></svg><h3>Tudo fica em seu nome</h3><p>Domínio, site, contas e acessos pertencem-lhe. Sem fidelizações escondidas.</p></div>
-      <div class="why-item"><svg><use href="#i-clock"/></svg><h3>Prazos cumpridos</h3><p>Datas combinadas por escrito e atualizações regulares sobre o andamento.</p></div>
-      <div class="why-item"><svg><use href="#i-spark"/></svg><h3>Ferramentas atuais</h3><p>Formação contínua em programação e inteligência artificial, ao serviço de resultados mais rápidos.</p></div>
+      <div class="why-item"><svg><use href="#i-user"/></svg><h3>Fala sempre comigo</h3><p>Sem intermediários nem atendimento por turnos: fala sempre com quem está a fazer o trabalho.</p></div>
+      <div class="why-item"><svg><use href="#i-key"/></svg><h3>Tudo fica em seu nome</h3><p>Domínio, site, redes sociais e contas de publicidade são seus. Sem fidelizações nem letras pequenas.</p></div>
+      <div class="why-item"><svg><use href="#i-clock"/></svg><h3>Prazos cumpridos</h3><p>Datas combinadas por escrito e notícias regulares sobre o andamento do projeto.</p></div>
+      <div class="why-item"><svg><use href="#i-spark"/></svg><h3>Ferramentas atuais</h3><p>Formação contínua em programação e inteligência artificial, para entregar mais depressa sem perder qualidade.</p></div>
     </div>
   </div>
 </section>
