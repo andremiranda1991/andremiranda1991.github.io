@@ -110,57 +110,111 @@ header.scrolled{background:rgba(16,20,28,.92);backdrop-filter:blur(12px);-webkit
 .v-stage{position:relative;aspect-ratio:1/.68}
 .scr{position:absolute;inset:0;opacity:0;transform:scale(1.015);transition:opacity .8s ease,transform 1.2s ease;padding:4.6cqw 5cqw}
 .scr.on{opacity:1;transform:none}
+/* ilustração de interior (reutilizada) */
+.room{position:relative;overflow:hidden;background:linear-gradient(180deg,#ece4d3,#e0d3b9)}
+.room i,.room span,.room b{position:absolute;display:block}
+.room .win{left:10%;top:9%;width:34%;height:60%;border-radius:50% 50% 0 0/32% 32% 0 0;background:linear-gradient(180deg,#fbf6ea,#f0e4c8);box-shadow:inset 0 0 0 .35cqw rgba(168,134,74,.28)}
+.room .win::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:.3cqw;background:rgba(168,134,74,.25)}
+.room .floor{left:0;right:0;bottom:0;height:27%;background:linear-gradient(180deg,#c8b48e,#ad9670)}
+.room .rug{left:26%;right:8%;bottom:7%;height:10%;border-radius:50%;background:#f1e9d8;opacity:.85}
+.room .chair{left:40%;bottom:12%;width:32%;height:54%}
+.room .chair .cb{left:10%;top:0;width:68%;height:58%;border-radius:44% 44% 14% 14%;background:linear-gradient(160deg,#36415a,#161b26)}
+.room .chair .cs{left:0;top:50%;width:88%;height:17%;border-radius:1cqw;background:linear-gradient(180deg,#2a3346,#161b26)}
+.room .chair .l1,.room .chair .l2{top:64%;width:5%;height:36%;background:#8a6a3a;border-radius:.4cqw}
+.room .chair .l1{left:8%;transform:rotate(5deg)}.room .chair .l2{left:72%;transform:rotate(-5deg)}
+.room .lamp{left:82%;bottom:25%;width:1.3%;height:52%;background:#6d5226}
+.room .lamp::before{content:"";position:absolute;left:50%;top:-6%;width:1000%;height:15%;transform:translateX(-50%);border-radius:50% 50% 10% 10%/90% 90% 10% 10%;background:linear-gradient(180deg,#e9d3a6,#a8864a)}
+.room .lamp::after{content:"";position:absolute;left:50%;top:6%;width:2600%;height:40%;transform:translateX(-50%);background:radial-gradient(ellipse at top,rgba(255,236,190,.55),transparent 70%)}
+.room .plant{left:2%;bottom:20%;width:12%;height:40%}
+.room .plant b{left:22%;bottom:0;width:56%;height:28%;border-radius:0 0 30% 30%;background:#b9a07a}
+.room .plant i{bottom:24%;width:46%;height:62%;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:linear-gradient(160deg,#8a9466,#5d6745)}
+.room .plant i:nth-child(1){left:2%;transform:rotate(-24deg)}.room .plant i:nth-child(2){left:28%;height:78%}.room .plant i:nth-child(3){left:52%;transform:rotate(24deg)}
+.room.dark{background:linear-gradient(180deg,#2b3447,#1a202c)}
+.room.dark .win{background:linear-gradient(180deg,#3f4b63,#2b3447);box-shadow:inset 0 0 0 .35cqw rgba(201,169,110,.3)}
+.room.dark .floor{background:linear-gradient(180deg,#151a24,#0f131b)}
+.room.dark .chair .cb,.room.dark .chair .cs{background:linear-gradient(160deg,#e3cc9c,#a8864a)}
+.room.dark .rug{background:#2a3142}
 /* ecrã 1: site */
-.s1{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto 1fr;gap:3cqw 4cqw;align-items:center}
-.s1 nav{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font:500 1.6cqw/1 var(--sans);color:#6a707b}
-.s1 nav b{font:500 2.9cqw/1 var(--serif);color:var(--ink)}.s1 nav b span{color:var(--gold-deep)}
-.s1 nav span.m{display:flex;gap:2.6cqw;align-items:center}.s1 nav em{font-style:normal;background:var(--ink);color:#fff;padding:1.1cqw 2cqw;border-radius:2cqw}
-.k{font:600 1.45cqw/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep)}
-.s1 h4{font:500 6.4cqw/1 var(--serif);color:var(--ink);margin:2cqw 0}
+.s1{padding:0;display:flex;flex-direction:column;background:#faf8f3}
+.s1 .ann{height:3.4cqw;flex:none;background:var(--ink);color:#e9e4d9;font:500 1.25cqw/3.4cqw var(--sans);text-align:center;letter-spacing:.06em}
+.s1 .ann b{color:var(--gold);font-weight:500}
+.s1 nav{display:flex;align-items:center;justify-content:space-between;padding:2.4cqw 4.4cqw;border-bottom:1px solid #ece6da}
+.s1 nav .lg{font:500 2.7cqw/1 var(--serif);color:var(--ink)}.s1 nav .lg span{color:var(--gold-deep)}
+.s1 nav .mn{display:flex;gap:2.6cqw;font:500 1.45cqw/1 var(--sans);color:#4a505b}
+.s1 nav .mn span:first-child{color:var(--ink);border-bottom:.25cqw solid var(--gold);padding-bottom:.5cqw}
+.s1 nav .ic{display:flex;gap:2cqw;color:var(--ink)}
+.s1 nav .ic svg{width:2.2cqw;height:2.2cqw}
+.s1 nav .bag{position:relative}.s1 nav .bag::after{content:"2";position:absolute;right:-1cqw;top:-.8cqw;width:1.9cqw;height:1.9cqw;border-radius:50%;background:var(--gold);color:var(--ink);font:700 1.1cqw/1.9cqw var(--sans);text-align:center}
+.s1 .hero1{display:grid;grid-template-columns:1fr 1.08fr;gap:3.6cqw;padding:3.4cqw 4.4cqw 0;align-items:center}
+.k{font:600 1.35cqw/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep)}
+.s1 h4{font:500 5.8cqw/1 var(--serif);color:var(--ink);margin:1.8cqw 0 1.6cqw}
 .s1 h4 em{color:var(--gold-deep)}
-.s1 p{font:400 1.8cqw/1.5 var(--sans);color:#6a707b}
-.cta{display:inline-flex;align-items:center;gap:1cqw;margin-top:3cqw;background:var(--ink);color:#fff;font:500 1.7cqw/1 var(--sans);padding:1.7cqw 2.8cqw;border-radius:3cqw}
-.cta svg{width:1.8cqw;height:1.8cqw;color:var(--gold)}
-.arch{height:100%;max-height:40cqw;border-radius:2cqw;background:linear-gradient(165deg,#2b3447,#151a24);position:relative;overflow:hidden}
-.arch::before{content:"";position:absolute;left:20%;right:20%;bottom:0;top:20%;border-radius:50% 50% 0 0/38% 38% 0 0;background:linear-gradient(180deg,#e6d0a2,#a8864a)}
-.arch::after{content:"";position:absolute;width:16cqw;height:16cqw;border-radius:50%;right:-4cqw;top:-4cqw;background:radial-gradient(circle,rgba(201,169,110,.6),transparent 68%)}
-/* ecrã 2: redes */
-.s2{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;gap:3cqw 3.2cqw}
-.av{width:11cqw;height:11cqw;border-radius:50%;padding:.5cqw;background:linear-gradient(135deg,var(--gold),#d58a5f)}
-.av span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--ink);border:.5cqw solid #faf8f3;font:500 3.4cqw/1 var(--serif);color:var(--gold)}
-.pf{align-self:center}
-.pf b{display:block;font:600 2.3cqw/1.2 var(--sans);color:var(--ink)}
-.pf small{display:block;font:400 1.7cqw/1.4 var(--sans);color:#6a707b;margin-top:.6cqw}
-.pf em{display:inline-block;margin-top:1.4cqw;font:600 1.5cqw/1 var(--sans);font-style:normal;color:#fff;background:var(--ink);padding:1.1cqw 2.4cqw;border-radius:1cqw}
-.grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:1.2cqw;align-content:start}
-.grid div{aspect-ratio:1/.82;border-radius:1cqw;position:relative;overflow:hidden;display:grid;place-items:center;font:italic 500 2.4cqw/1 var(--serif);text-align:center}
-.g1{background:linear-gradient(160deg,#f1ebdf,#d8c7a4);color:var(--ink)}
-.g2{background:linear-gradient(160deg,#1d2433,#3a4a63);color:#efe7d6}
-.g3{background:linear-gradient(160deg,#e3cc9c,#a8864a)}
-.g3::before{content:"";position:absolute;left:28%;right:28%;bottom:0;top:30%;border-radius:50% 50% 0 0/40% 40% 0 0;background:rgba(16,20,28,.85)}
-.g4{background:linear-gradient(160deg,#e9e4d9,#c9b892);color:var(--ink)}
-.g5{background:linear-gradient(160deg,#2b3447,#151a24)}
-.g5::before{content:"";width:40%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e6d0a2,#a8864a)}
-.g6{background:linear-gradient(160deg,#f3ede1,#e3d5b8);color:var(--gold-deep)}
-.g7{background:linear-gradient(160deg,#3a4a63,#1d2433);color:#e6d0a2}
-.g8{background:linear-gradient(160deg,#d8c7a4,#bfa678)}
-/* ecrã 3: publicidade */
-.s3{display:grid;grid-template-columns:.9fr 1.1fr;gap:4cqw;align-items:center}
-.ad{background:#fff;border:1px solid #ece6da;border-radius:1.8cqw;overflow:hidden;box-shadow:0 3cqw 6cqw -3cqw rgba(16,20,28,.25)}
-.ad-h{display:flex;align-items:center;gap:1.2cqw;padding:1.6cqw}
-.ad-h i{width:4cqw;height:4cqw;border-radius:50%;background:var(--ink);display:grid;place-items:center;font:500 1.3cqw/1 var(--serif);color:var(--gold);font-style:normal}
-.ad-h b{font:600 1.5cqw/1.2 var(--sans);color:var(--ink)}
-.ad-h small{display:block;font-weight:400;font-size:1.25cqw;color:#8a8f99}
-.ad-img{aspect-ratio:1/.8;background:linear-gradient(160deg,#f1ebdf,#d8c7a4);display:grid;place-items:center;font:italic 500 3.6cqw/1.05 var(--serif);color:var(--ink);text-align:center}
-.ad-f{display:flex;align-items:center;justify-content:space-between;padding:1.6cqw;background:#f6f3ec}
-.ad-f span{font:500 1.4cqw/1.2 var(--sans);color:var(--ink)}
-.ad-f em{font:600 1.3cqw/1 var(--sans);font-style:normal;background:var(--ink);color:#fff;padding:1cqw 1.8cqw;border-radius:.8cqw}
-.cp h4{font:500 3.6cqw/1.1 var(--serif);color:var(--ink);margin:1.6cqw 0 2.4cqw}
-.row{display:flex;justify-content:space-between;align-items:center;padding:1.5cqw 0;border-top:1px solid #ece6da;font:400 1.65cqw/1 var(--sans);color:#6a707b}
-.row b{font-weight:600;color:var(--ink)}
-.live{display:inline-flex;align-items:center;gap:.8cqw;color:#2f8a5b!important}
-.live::before{content:"";width:1.2cqw;height:1.2cqw;border-radius:50%;background:#4caf7a;box-shadow:0 0 0 .5cqw rgba(76,175,122,.18)}
-.cp svg{width:100%;height:9cqw;margin-top:1.6cqw}
+.s1 p{font:400 1.6cqw/1.5 var(--sans);color:#6a707b}
+.s1 .btns{display:flex;gap:1.2cqw;margin-top:2.4cqw}
+.cta{display:inline-flex;align-items:center;gap:.9cqw;background:var(--ink);color:#fff;font:500 1.5cqw/1 var(--sans);padding:1.5cqw 2.4cqw;border-radius:3cqw}
+.cta svg{width:1.6cqw;height:1.6cqw;color:var(--gold)}
+.cta.ln{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px #cfc6b3}
+.s1 .room{height:30cqw;border-radius:1.8cqw}
+.tagp{position:absolute;left:44%;top:12%;background:#fff;border-radius:1cqw;padding:1cqw 1.4cqw;font:600 1.3cqw/1.25 var(--sans);color:var(--ink);box-shadow:0 1.5cqw 3cqw -1cqw rgba(16,20,28,.35);white-space:nowrap}
+.tagp small{display:block;font-weight:400;color:#8a8f99;font-size:1.15cqw}
+.tagp::before{content:"";position:absolute;left:-2.2cqw;top:50%;width:1.4cqw;height:1.4cqw;border-radius:50%;background:#fff;box-shadow:0 0 0 .6cqw rgba(255,255,255,.4);transform:translateY(-50%)}
+.s1 .prods{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw;padding:3cqw 4.4cqw 0}
+.s1 .prods div{font:500 1.35cqw/1.3 var(--sans);color:var(--ink)}
+.s1 .prods div i{display:block;height:7cqw;border-radius:1.2cqw;margin-bottom:1cqw;position:relative;overflow:hidden}
+.s1 .prods div small{display:block;color:#8a8f99;font-weight:400}
+.pr1{background:linear-gradient(160deg,#efe7d6,#dccaa5)}.pr1::after{content:"";position:absolute;left:34%;right:34%;top:22%;bottom:16%;border-radius:40% 40% 12% 12%;background:#1d2433}
+.pr2{background:linear-gradient(160deg,#2b3447,#151a24)}.pr2::after{content:"";position:absolute;left:28%;right:28%;bottom:18%;height:22%;border-radius:.6cqw;background:linear-gradient(90deg,#c9a96e,#a8864a)}
+.pr3{background:linear-gradient(160deg,#e9e4d9,#cdbd99)}.pr3::after{content:"";position:absolute;left:46%;width:4%;top:20%;bottom:14%;background:#6d5226;box-shadow:0 -1cqw 0 2cqw #d9bf8a}
+.pr4{background:linear-gradient(160deg,#d8c7a4,#b79c6e)}.pr4::after{content:"";position:absolute;left:30%;right:30%;top:26%;bottom:26%;border-radius:50%;background:#efe7d6}
+/* ecrã 2: instagram */
+.s2{padding:3.6cqw 6cqw 0;background:#fff}
+.ig-h{display:grid;grid-template-columns:auto 1fr;gap:1.4cqw 5cqw;align-items:center}
+.av{grid-row:span 3;width:13cqw;height:13cqw;border-radius:50%;padding:.55cqw;background:conic-gradient(from 210deg,#f3c36b,#e0763f,#c9437b,#8a49c4,#f3c36b)}
+.av span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--ink);border:.55cqw solid #fff;font:500 3.6cqw/1 var(--serif);color:var(--gold)}
+.ig-u{display:flex;align-items:center;gap:1.4cqw;font:600 2.1cqw/1 var(--sans);color:#111}
+.ig-u svg{width:1.9cqw;height:1.9cqw;color:#3b82f6}
+.ig-u em{font:600 1.35cqw/1 var(--sans);font-style:normal;padding:1cqw 2cqw;border-radius:1cqw;background:#efefef;color:#111}
+.ig-u em.f{background:#0095f6;color:#fff;margin-left:.6cqw}
+.ig-st{display:flex;gap:3.4cqw;font:400 1.5cqw/1 var(--sans);color:#222}.ig-st b{font-weight:600}
+.ig-bio{font:400 1.4cqw/1.45 var(--sans);color:#222}.ig-bio b{font-weight:600;display:block}.ig-bio a{color:#00376b;font-weight:600}
+.ig-hl{display:flex;gap:3.4cqw;margin:2.8cqw 0 2.2cqw;padding-left:1cqw}
+.ig-hl div{text-align:center;font:500 1.15cqw/1 var(--sans);color:#222}
+.ig-hl i{display:block;width:6.6cqw;height:6.6cqw;border-radius:50%;margin:0 auto .9cqw;border:.35cqw solid #fff;box-shadow:0 0 0 1px #dbdbdb}
+.h1{background:linear-gradient(160deg,#efe7d6,#d8c7a4)}.h2{background:linear-gradient(160deg,#2b3447,#151a24)}.h3{background:linear-gradient(160deg,#e3cc9c,#a8864a)}.h4{background:linear-gradient(160deg,#8a9466,#5d6745)}.h5{background:linear-gradient(160deg,#e9e4d9,#cdbd99)}
+.ig-tb{display:flex;justify-content:center;gap:7cqw;border-top:1px solid #dbdbdb;font:600 1.15cqw/1 var(--sans);letter-spacing:.12em;color:#8e8e8e}
+.ig-tb span{padding:1.6cqw 0}.ig-tb span:first-child{color:#111;border-top:.2cqw solid #111;margin-top:-.2cqw}
+.ig-g{display:grid;grid-template-columns:repeat(3,1fr);gap:.5cqw}
+.ig-g>div{aspect-ratio:4/5;position:relative;overflow:hidden}
+.ig-g .room{position:absolute;inset:0}
+.ig-q{background:var(--ink);display:grid;place-items:center;padding:3cqw;text-align:center;font:italic 500 2.5cqw/1.15 var(--serif);color:#efe7d6}
+.ig-q small{display:block;font:600 1cqw/1 var(--sans);font-style:normal;letter-spacing:.2em;color:var(--gold);margin-top:1.6cqw}
+.ig-reel{position:absolute;right:1.2cqw;top:1.2cqw;width:2.2cqw;height:2.2cqw;color:#fff;z-index:2}
+/* ecrã 3: anúncios */
+.s3{display:grid;grid-template-columns:.82fr 1.18fr;gap:3.4cqw;padding:3cqw 4cqw;background:#f4f2ee;align-items:start}
+.ad{background:#fff;border-radius:1.6cqw;overflow:hidden;box-shadow:0 2cqw 4cqw -2cqw rgba(16,20,28,.25)}
+.ad-h{display:flex;align-items:center;gap:1.1cqw;padding:1.5cqw 1.6cqw 1cqw}
+.ad-h i{width:3.8cqw;height:3.8cqw;border-radius:50%;background:var(--ink);display:grid;place-items:center;font:500 1.25cqw/1 var(--serif);color:var(--gold);font-style:normal;flex:none}
+.ad-h b{font:600 1.4cqw/1.2 var(--sans);color:#111}
+.ad-h small{display:block;font-weight:400;font-size:1.15cqw;color:#8a8f99}
+.ad-t{padding:0 1.6cqw 1.2cqw;font:400 1.25cqw/1.4 var(--sans);color:#222}
+.ad .room{aspect-ratio:1/.82}
+.ad-f{display:flex;align-items:center;justify-content:space-between;gap:1cqw;padding:1.3cqw 1.6cqw;background:#f0f2f5}
+.ad-f span{font:400 1.05cqw/1.3 var(--sans);color:#65676b;text-transform:uppercase}
+.ad-f span b{display:block;text-transform:none;font:600 1.35cqw/1.25 var(--sans);color:#111}
+.ad-f em{font:600 1.2cqw/1 var(--sans);font-style:normal;background:#e4e6eb;color:#111;padding:1cqw 1.4cqw;border-radius:.7cqw;white-space:nowrap}
+.cp{background:#fff;border-radius:1.6cqw;padding:2.2cqw 2.4cqw;box-shadow:0 2cqw 4cqw -2cqw rgba(16,20,28,.18)}
+.cp-h{display:flex;justify-content:space-between;align-items:flex-start;gap:1cqw;padding-bottom:1.6cqw;border-bottom:1px solid #ece6da;margin-bottom:.4cqw}
+.cp-h h4{font:500 2.7cqw/1.1 var(--serif);color:var(--ink);margin-top:1cqw}
+.live{display:inline-flex;align-items:center;gap:.8cqw;font:600 1.25cqw/1 var(--sans);color:#2f8a5b;background:#e8f5ee;padding:.9cqw 1.3cqw;border-radius:2cqw;white-space:nowrap}
+.live::before{content:"";width:1cqw;height:1cqw;border-radius:50%;background:#4caf7a}
+.row{display:flex;justify-content:space-between;align-items:center;gap:1.6cqw;padding:1.2cqw 0;border-bottom:1px solid #f1ede5;font:400 1.4cqw/1.2 var(--sans);color:#6a707b}
+.row b{font-weight:600;color:var(--ink);text-align:right}
+.row.chips{align-items:flex-start}
+.row.chips span.c{display:flex;flex-wrap:wrap;gap:.7cqw;justify-content:flex-end}
+.row.chips span.c i{font:500 1.15cqw/1 var(--sans);font-style:normal;color:var(--ink);background:#f6f1e7;padding:.7cqw 1.1cqw;border-radius:2cqw}
+.cp-f{display:flex;justify-content:space-between;align-items:center;margin-top:1.6cqw}
+.cp-f span{font:400 1.2cqw/1 var(--sans);color:#8a8f99}
+.cp-f em{font:600 1.3cqw/1 var(--sans);font-style:normal;background:var(--ink);color:#fff;padding:1.1cqw 2cqw;border-radius:2cqw}
 /* separadores */
 .v-tabs{display:flex;justify-content:center;gap:1.6cqw;margin-top:4cqw;position:relative}
 .v-tabs button{all:unset;cursor:pointer;position:relative;overflow:hidden;display:flex;align-items:center;gap:1.2cqw;padding:1.6cqw 2.8cqw;border-radius:5cqw;border:1px solid var(--line-dark);font:500 max(12px,2.2cqw)/1 var(--sans);color:var(--muted-light);transition:color .3s,border-color .3s,background .3s}
@@ -566,14 +620,18 @@ footer{background:#0b0e14;color:var(--muted-light);padding:44px 0;font-size:.85r
           <div class="v-bar"><i></i><i></i><i></i><span class="v-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>asuamarca.pt</span></div>
           <div class="v-stage">
           <div class="scr s1">
-            <nav><b>A Sua <span>Marca</span></b><span class="m"><span>Coleções</span><span>Sobre</span><em>Contacto</em></span></nav>
-            <div>
-              <div class="k">Mobiliário de autor</div>
-              <h4>Feito com <em>tempo</em> e rigor.</h4>
-              <p>Peças únicas, desenhadas e feitas à mão para durar gerações.</p>
-              <span class="cta">Ver coleção <svg><use href="#i-arrow"/></svg></span>
+            <div class="ann">Envio gratuito em Portugal continental <b>·</b> Peças feitas por encomenda</div>
+            <nav><span class="lg">A Sua <span>Marca</span></span><span class="mn"><span>Coleções</span><span>Ateliê</span><span>Projetos</span><span>Contacto</span></span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><svg class="bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 14H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span></nav>
+            <div class="hero1">
+              <div>
+                <div class="k">Nova coleção · Outono</div>
+                <h4>Feito com <em>tempo</em> e rigor.</h4>
+                <p>Mobiliário de autor, desenhado e feito à mão em pequenas séries, para durar gerações.</p>
+                <div class="btns"><span class="cta">Ver coleção <svg><use href="#i-arrow"/></svg></span><span class="cta ln">Visitar o ateliê</span></div>
+              </div>
+              <div style="position:relative"><div class="room"><i class="win"></i><i class="floor"></i><i class="rug"></i><span class="plant"><i></i><i></i><i></i><b></b></span><span class="chair"><i class="cb"></i><i class="cs"></i><i class="l1"></i><i class="l2"></i></span><span class="lamp"></span></div><div class="tagp">Cadeira Aro<small>em nogueira · 420 €</small></div></div>
             </div>
-            <div class="arch"></div>
+            <div class="prods"><div><i class="pr1"></i>Cadeira Aro<small>420 €</small></div><div><i class="pr2"></i>Banco Linha<small>260 €</small></div><div><i class="pr3"></i>Candeeiro Eira<small>185 €</small></div><div><i class="pr4"></i>Mesa Lua<small>690 €</small></div></div>
           </div>
           </div>
         </div>
@@ -581,9 +639,15 @@ footer{background:#0b0e14;color:var(--muted-light);padding:44px 0;font-size:.85r
           <div class="v-bar"><i></i><i></i><i></i><span class="v-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>instagram.com/asuamarca</span></div>
           <div class="v-stage">
           <div class="scr s2">
-            <div class="av"><span>SM</span></div>
-            <div class="pf"><b>asuamarca</b><small>Mobiliário de autor · Feito à mão</small><em>Seguir</em></div>
-            <div class="grid"><div class="g1">Nova<br>coleção</div><div class="g2">Por<br>dentro</div><div class="g3"></div><div class="g4">Dica da<br>semana</div><div class="g5"></div><div class="g6">Feito<br>à mão</div><div class="g7">Abrimos<br>sábado</div><div class="g8"></div></div>
+            <div class="ig-h">
+              <div class="av"><span>SM</span></div>
+              <div class="ig-u">asuamarca <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2.1 3.2-.4.9 3.1 2.9 1.5-1.1 3 1.1 3-2.9 1.5-.9 3.1-3.2-.4L12 22l-2.4-2.1-3.2.4-.9-3.1-2.9-1.5 1.1-3-1.1-3 2.9-1.5.9-3.1 3.2.4z"/><path d="m8.5 12 2.4 2.4 4.6-4.8" stroke="#fff" stroke-width="2" fill="none"/></svg><em class="f">Seguir</em><em>Mensagem</em></div>
+              <div class="ig-st"><span><b>148</b> publicações</span><span><b>3.240</b> seguidores</span><span><b>212</b> a seguir</span></div>
+              <div class="ig-bio"><b>A Sua Marca · Mobiliário de autor</b>Peças feitas à mão, desenhadas para durar. ✦ Encomendas por mensagem<br><a>asuamarca.pt</a></div>
+            </div>
+            <div class="ig-hl"><div><i class="h1"></i>Coleção</div><div><i class="h2"></i>Ateliê</div><div><i class="h3"></i>Projetos</div><div><i class="h4"></i>Materiais</div><div><i class="h5"></i>Clientes</div></div>
+            <div class="ig-tb"><span>▦ PUBLICAÇÕES</span><span>▷ REELS</span><span>◫ IDENTIFICADO</span></div>
+            <div class="ig-g"><div><div class="room"><i class="win"></i><i class="floor"></i><i class="rug"></i><span class="plant"><i></i><i></i><i></i><b></b></span><span class="chair"><i class="cb"></i><i class="cs"></i><i class="l1"></i><i class="l2"></i></span><span class="lamp"></span></div></div><div class="ig-q">“Cada peça conta uma história.”<small>A SUA MARCA</small></div><div><svg class="ig-reel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M9 3l3 5M15 3l3 5"/><path d="m10 12 5 3-5 3z" fill="currentColor"/></svg><div class="room dark"><i class="win"></i><i class="floor"></i><i class="rug"></i><span class="plant"><i></i><i></i><i></i><b></b></span><span class="chair"><i class="cb"></i><i class="cs"></i><i class="l1"></i><i class="l2"></i></span><span class="lamp"></span></div></div></div>
           </div>
           </div>
         </div>
@@ -592,17 +656,21 @@ footer{background:#0b0e14;color:var(--muted-light);padding:44px 0;font-size:.85r
           <div class="v-stage">
           <div class="scr s3">
             <div class="ad">
-              <div class="ad-h"><i>SM</i><div><b>asuamarca</b><small>Patrocinado</small></div></div>
-              <div class="ad-img">Nova<br>coleção</div>
-              <div class="ad-f"><span>asuamarca.pt</span><em>Saber mais</em></div>
+              <div class="ad-h"><i>SM</i><div><b>A Sua Marca</b><small>Patrocinado · ◎</small></div></div>
+              <div class="ad-t">A nova coleção de outono chegou. Peças únicas, feitas à mão em pequenas séries. 🪑</div>
+              <div class="room"><i class="win"></i><i class="floor"></i><i class="rug"></i><span class="plant"><i></i><i></i><i></i><b></b></span><span class="chair"><i class="cb"></i><i class="cs"></i><i class="l1"></i><i class="l2"></i></span><span class="lamp"></span></div>
+              <div class="ad-f"><span>asuamarca.pt<b>Nova coleção de outono</b></span><em>Comprar agora</em></div>
             </div>
             <div class="cp">
-              <div class="k">Campanha</div>
-              <h4>Nova coleção de outono</h4>
-              <div class="row"><span>Estado</span><b class="live">Ativa</b></div>
-              <div class="row"><span>Objetivo</span><b>Visitas ao site</b></div>
-              <div class="row"><span>Público</span><b>Local · 25–55 anos</b></div>
-              <svg viewBox="0 0 200 50" fill="none" preserveAspectRatio="none"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a96e" stop-opacity=".35"/><stop offset="1" stop-color="#c9a96e" stop-opacity="0"/></linearGradient></defs><path d="M0 44 L25 38 L50 40 L80 28 L110 30 L140 18 L170 14 L200 6 L200 50 L0 50Z" fill="url(#cg)"/><path d="M0 44 L25 38 L50 40 L80 28 L110 30 L140 18 L170 14 L200 6" stroke="#a8864a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+              <div class="cp-h"><div><div class="k">Campanha</div><h4>Nova coleção · Outono</h4></div><span class="live">Ativa</span></div>
+              <div class="row"><span>Objetivo</span><b>Tráfego para o site</b></div>
+              <div class="row"><span>Orçamento</span><b>15 € por dia</b></div>
+              <div class="row"><span>Período</span><b>1 a 30 de novembro</b></div>
+              <div class="row"><span>Localização</span><b>Raio de 25 km</b></div>
+              <div class="row"><span>Idade</span><b>25 – 55 anos</b></div>
+              <div class="row chips"><span>Interesses</span><span class="c"><i>Decoração</i><i>Design de interiores</i><i>Arquitetura</i></span></div>
+              <div class="row"><span>Onde aparece</span><b>Facebook · Instagram</b></div>
+              <div class="cp-f"><span>Editado há 2 horas</span><em>Rever campanha</em></div>
             </div>
           </div>
           </div>
