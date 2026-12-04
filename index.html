@@ -372,31 +372,60 @@ details p{color:var(--muted);padding:0 30px 26px 62px;font-size:.96rem}
 /* contact */
 .contact{background:var(--ink);color:#fff;position:relative;overflow:hidden}
 .contact::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 70% at 100% 100%,rgba(201,169,110,.12),transparent 70%)}
-.c-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;position:relative}
+.c-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;position:relative;align-items:start}
 .contact .eyebrow{color:var(--gold)}
 .contact .lead{color:var(--muted-light)}
-.c-info{margin-top:44px;display:grid;gap:22px}
+.next{margin-top:40px;padding:28px 0 4px;border-top:1px solid var(--line-dark)}
+.next h4{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--gold);margin-bottom:20px}
+.next ol{list-style:none;position:relative}
+.next ol::before{content:"";position:absolute;left:15px;top:16px;bottom:16px;width:1px;background:var(--line-dark)}
+.next li{display:flex;gap:18px;align-items:flex-start;padding-bottom:20px;position:relative}
+.next li:last-child{padding-bottom:0}
+.next li b{flex:none;width:31px;height:31px;border-radius:50%;border:1px solid var(--gold);background:var(--ink);color:var(--gold);display:grid;place-items:center;font:600 .8rem/1 var(--sans)}
+.next li span{font-size:.93rem;color:#e9e4d9;padding-top:4px}
+.next li small{display:block;color:var(--muted-light);font-size:.82rem;margin-top:2px}
+.c-info{margin-top:36px;padding-top:28px;border-top:1px solid var(--line-dark);display:grid;gap:18px}
 .c-info a,.c-info div{display:flex;align-items:center;gap:16px;color:#e9e4d9;font-size:.98rem}
-.c-info span.i{width:46px;height:46px;border-radius:50%;border:1px solid var(--line-dark);display:grid;place-items:center;flex:none;transition:border-color .25s}
-.c-info a:hover span.i{border-color:var(--gold)}
+.c-info span.i{width:46px;height:46px;border-radius:50%;border:1px solid var(--line-dark);display:grid;place-items:center;flex:none;transition:border-color .25s,background .25s}
+.c-info a:hover span.i{border-color:var(--gold);background:rgba(201,169,110,.08)}
 .c-info svg{width:18px;height:18px;color:var(--gold)}
 .c-info small{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-light)}
-form{background:var(--ink-2);border:1px solid var(--line-dark);border-radius:18px;padding:44px}
-.f-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.field{margin-bottom:20px}
-label{display:block;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-light);margin-bottom:9px}
-input,select,textarea{width:100%;background:transparent;border:0;border-bottom:1px solid #3a4254;color:#fff;font:inherit;font-size:1rem;padding:10px 0;outline:none;transition:border-color .25s;border-radius:0}
-select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 12px) 55%,calc(100% - 7px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+form{background:var(--ink-2);border:1px solid var(--line-dark);border-radius:20px;padding:42px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.f-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:24px;margin-bottom:26px;border-bottom:1px solid var(--line-dark)}
+.f-head h3{font-size:1.75rem}
+.f-head span{font-size:.8rem;color:var(--muted-light);display:inline-flex;align-items:center;gap:7px}
+.f-head span svg{width:15px;height:15px;color:var(--gold)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:20px;position:relative}
+label,.lbl{display:block;font-size:.8rem;font-weight:500;color:#c9ced8;margin-bottom:8px}
+label em,.lbl em{font-style:normal;color:var(--gold)}
+label small{color:var(--muted-light);font-weight:400}
+input,select,textarea{width:100%;background:rgba(255,255,255,.035);border:1px solid #2f3646;color:#fff;font:inherit;font-size:.98rem;padding:13px 15px;outline:none;transition:border-color .25s,background .25s,box-shadow .25s;border-radius:10px}
+input::placeholder,textarea::placeholder{color:#6b7383}
+input:hover,select:hover,textarea:hover{border-color:#3d4558}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);background:rgba(201,169,110,.05);box-shadow:0 0 0 3px rgba(201,169,110,.12)}
+select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:40px;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 15px) 52%;background-size:5px 5px;background-repeat:no-repeat}
 select option{background:var(--ink-2)}
-textarea{resize:vertical;min-height:110px}
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips input{position:absolute;opacity:0;pointer-events:none}
-.chips label{margin:0;text-transform:none;letter-spacing:0;font-size:.88rem;color:#dfe3ea;padding:9px 16px;border:1px solid #3a4254;border-radius:999px;cursor:pointer;transition:all .2s}
+textarea{resize:vertical;min-height:120px;line-height:1.55}
+.field.err input,.field.err textarea{border-color:#d0675a}
+.f-err{display:none;font-size:.78rem;color:#e58b7f;margin-top:6px}
+.field.err .f-err{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.chips label{margin:0;font-size:.86rem;font-weight:400;color:#dfe3ea;padding:9px 15px;border:1px solid #2f3646;background:rgba(255,255,255,.035);border-radius:999px;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:7px}
+.chips label:hover{border-color:#4a5368}
+.chips label svg{width:14px;height:14px;color:var(--gold);transition:color .2s}
 .chips input:checked+label{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.chips input:checked+label svg{color:var(--ink)}
 .chips input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
-.f-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:10px;flex-wrap:wrap}
-.f-foot small{color:var(--muted-light);font-size:.8rem;max-width:280px}
+.f-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:8px;padding-top:24px;border-top:1px solid var(--line-dark);flex-wrap:wrap}
+.f-foot small{color:var(--muted-light);font-size:.8rem;max-width:250px;flex:1 1 220px}
+.f-foot small a{text-decoration:underline}
+.f-done{display:none;margin-top:22px;padding:18px 20px;border-radius:12px;background:rgba(201,169,110,.08);border:1px solid rgba(201,169,110,.35);font-size:.88rem;color:#e9e4d9}
+.f-done.show{display:block}
+.f-done strong{color:var(--gold);font-weight:600}
+.f-done button{margin-top:10px;background:none;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:7px 14px;font:inherit;font-size:.8rem;cursor:pointer}
+.f-done button:hover{background:var(--gold);color:var(--ink)}
 
 footer{background:#0b0e14;color:var(--muted-light);padding:44px 0;font-size:.85rem}
 .f-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
@@ -834,7 +863,15 @@ footer{background:#0b0e14;color:var(--muted-light);padding:44px 0;font-size:.85r
     <div class="reveal">
       <span class="eyebrow">Contacto</span>
       <h2>Vamos falar sobre o <em>seu projeto</em>?</h2>
-      <p class="lead">Conte-me o que precisa. Respondo em 24 horas úteis com as próximas etapas e, se fizer sentido, uma proposta sem compromisso.</p>
+      <p class="lead">Conte-me o que precisa. O orçamento é gratuito e sem compromisso.</p>
+      <div class="next">
+        <h4>O que acontece a seguir</h4>
+        <ol>
+          <li><b>1</b><span>Envia o pedido<small>Leva menos de dois minutos.</small></span></li>
+          <li><b>2</b><span>Respondo em 24 horas úteis<small>Com perguntas ou uma primeira ideia.</small></span></li>
+          <li><b>3</b><span>Conversamos e recebe a proposta<small>Por escrito, com preço e prazos.</small></span></li>
+        </ol>
+      </div>
       <div class="c-info">
         <a href="mailto:ruiandre17@gmail.com"><span class="i"><svg><use href="#i-mail"/></svg></span><span><small>E-mail</small>ruiandre17@gmail.com</span></a>
         <a href="https://www.linkedin.com/in/rui-andr%C3%A9-miranda-bb719b171/" target="_blank" rel="noopener"><span class="i"><svg><use href="#i-in"/></svg></span><span><small>LinkedIn</small>Rui André Miranda</span></a>
@@ -842,12 +879,13 @@ footer{background:#0b0e14;color:var(--muted-light);padding:44px 0;font-size:.85r
     </div>
 
     <form id="form" class="reveal" novalidate>
+      <div class="f-head"><h3>Pedido de orçamento</h3><span><svg><use href="#i-clock"/></svg>Menos de 2 minutos</span></div>
       <div class="f-row">
-        <div class="field"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" required></div>
-        <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="nome">Nome <em>*</em></label><input id="nome" name="nome" autocomplete="name" placeholder="O seu nome" required><span class="f-err">Indique o seu nome.</span></div>
+        <div class="field"><label for="email">E-mail <em>*</em></label><input id="email" name="email" type="email" autocomplete="email" placeholder="nome@exemplo.pt" required><span class="f-err">Indique um e-mail válido.</span></div>
       </div>
       <div class="f-row">
-        <div class="field"><label for="empresa">Empresa <span style="text-transform:none;letter-spacing:0">(opcional)</span></label><input id="empresa" name="empresa" autocomplete="organization"></div>
+        <div class="field"><label for="empresa">Empresa <small>(opcional)</small></label><input id="empresa" name="empresa" autocomplete="organization" placeholder="Nome da empresa"></div>
         <div class="field"><label for="pacote">Pacote</label>
           <select id="pacote" name="pacote">
             <option value="">Ainda não sei</option>
@@ -856,19 +894,29 @@ footer{background:#0b0e14;color:var(--muted-light);padding:44px 0;font-size:.85r
         </div>
       </div>
       <div class="field">
-        <label>Em que posso ajudar?</label>
+        <span class="lbl">Em que posso ajudar?</span>
         <div class="chips">
-          <input type="checkbox" id="s1" name="servico" value="Website"><label for="s1">Website</label>
-          <input type="checkbox" id="s2" name="servico" value="Redes sociais"><label for="s2">Redes sociais</label>
-          <input type="checkbox" id="s3" name="servico" value="Publicidade"><label for="s3">Publicidade</label>
-          <input type="checkbox" id="s4" name="servico" value="Identidade visual"><label for="s4">Identidade visual</label>
+          <input type="checkbox" id="s1" name="servico" value="Website"><label for="s1"><svg><use href="#i-web"/></svg>Website</label>
+          <input type="checkbox" id="s2" name="servico" value="Redes sociais"><label for="s2"><svg><use href="#i-social"/></svg>Redes sociais</label>
+          <input type="checkbox" id="s3" name="servico" value="Publicidade"><label for="s3"><svg><use href="#i-ads"/></svg>Publicidade</label>
+          <input type="checkbox" id="s4" name="servico" value="Identidade visual"><label for="s4"><svg><use href="#i-palette"/></svg>Identidade visual</label>
+          <input type="checkbox" id="s5" name="servico" value="Outro"><label for="s5"><svg><use href="#i-spark"/></svg>Outro</label>
         </div>
       </div>
-      <div class="field"><label for="msg">Mensagem</label><textarea id="msg" name="msg" placeholder="Fale-me um pouco do seu negócio ou projeto…" required></textarea></div>
+      <div class="field">
+        <span class="lbl">Quando gostaria de começar?</span>
+        <div class="chips">
+          <input type="radio" id="p1" name="prazo" value="O quanto antes"><label for="p1">O quanto antes</label>
+          <input type="radio" id="p2" name="prazo" value="Nos próximos meses"><label for="p2">Nos próximos meses</label>
+          <input type="radio" id="p3" name="prazo" value="Ainda estou a explorar"><label for="p3">Ainda estou a explorar</label>
+        </div>
+      </div>
+      <div class="field"><label for="msg">Mensagem <em>*</em></label><textarea id="msg" name="msg" placeholder="Fale-me um pouco do seu negócio e do que pretende…" required></textarea><span class="f-err">Escreva uma breve mensagem.</span></div>
       <div class="f-foot">
-        <small>Ao enviar, abre-se o seu programa de e-mail com a mensagem já preenchida. Consulte a <a href="privacidade.html" style="text-decoration:underline">política de privacidade</a>.</small>
+        <small>Ao enviar, abre-se o seu programa de e-mail com a mensagem já preenchida. Consulte a <a href="privacidade.html">política de privacidade</a>.</small>
         <button class="btn btn-gold" type="submit">Enviar pedido <svg><use href="#i-arrow"/></svg></button>
       </div>
+      <div class="f-done" id="fdone" role="status"><strong>Quase pronto!</strong> O seu programa de e-mail deve ter aberto com a mensagem preenchida: só falta carregar em Enviar. Não abriu? Copie a mensagem e envie-a para ruiandre17@gmail.com.<br><button type="button" id="fcopy">Copiar mensagem</button></div>
     </form>
   </div>
 </section>
@@ -911,19 +959,28 @@ footer{background:#0b0e14;color:var(--muted-light);padding:44px 0;font-size:.85r
 
   document.getElementById('ano').textContent=new Date().getFullYear();
 
-  document.getElementById('form').addEventListener('submit',function(e){
+  var form=document.getElementById('form'), corpo='';
+  function setErr(el,on){el.parentNode.classList.toggle('err',on)}
+  ['nome','email','msg'].forEach(function(n){form[n].addEventListener('input',function(){setErr(form[n],false)})});
+  form.addEventListener('submit',function(e){
     e.preventDefault();
-    var f=e.target;
-    if(!f.nome.value.trim()||!f.email.value.trim()||!f.msg.value.trim()){
-      (!f.nome.value.trim()?f.nome:!f.email.value.trim()?f.email:f.msg).focus();
-      return;
-    }
+    var f=form, bad=null;
+    var okEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim());
+    [['nome',!!f.nome.value.trim()],['email',okEmail],['msg',!!f.msg.value.trim()]].forEach(function(x){setErr(f[x[0]],!x[1]);if(!x[1]&&!bad)bad=f[x[0]]});
+    if(bad){bad.focus();return}
     var serv=[].slice.call(f.querySelectorAll('input[name=servico]:checked')).map(function(i){return i.value}).join(', ');
-    var corpo='Nome: '+f.nome.value+'\nE-mail: '+f.email.value+
+    var prazo=f.querySelector('input[name=prazo]:checked');
+    corpo='Nome: '+f.nome.value+'\nE-mail: '+f.email.value+
       (f.empresa.value?'\nEmpresa: '+f.empresa.value:'')+
       '\nPacote: '+(f.pacote.value||'Ainda não sei')+
-      (serv?'\nServiços: '+serv:'')+'\n\n'+f.msg.value;
+      (serv?'\nServiços: '+serv:'')+
+      (prazo?'\nInício: '+prazo.value:'')+'\n\n'+f.msg.value;
+    document.getElementById('fdone').classList.add('show');
     location.href='mailto:ruiandre17@gmail.com?subject='+encodeURIComponent('Pedido de orçamento — '+f.nome.value)+'&body='+encodeURIComponent(corpo);
+  });
+  document.getElementById('fcopy').addEventListener('click',function(){
+    var b=this;
+    try{navigator.clipboard.writeText(corpo).then(function(){b.textContent='Mensagem copiada ✓'})}catch(err){}
   });
 })();
 </script>
