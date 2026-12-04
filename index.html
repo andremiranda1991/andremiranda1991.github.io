@@ -158,20 +158,26 @@ header.scrolled{background:rgba(16,20,28,.92);backdrop-filter:blur(12px);-webkit
 
 /* services */
 .sec-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:64px}
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r);background:#fff;overflow:hidden}
-.service{padding:46px 38px 42px;border-right:1px solid var(--line);position:relative;transition:background .35s}
-.service:last-child{border-right:0}
-.service:hover{background:var(--ivory)}
-.s-num{font-family:var(--serif);font-size:.95rem;color:var(--gold-deep);letter-spacing:.1em}
-.s-icon{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;margin:28px 0 26px;transition:all .35s}
-.service:hover .s-icon{background:var(--ink);border-color:var(--ink)}
-.s-icon svg{width:22px;height:22px;color:var(--ink);transition:color .35s}
-.service:hover .s-icon svg{color:var(--gold)}
-.service h3{font-size:1.85rem;margin-bottom:14px}
-.service p{color:var(--muted);font-size:.95rem;margin-bottom:24px}
-.service ul{list-style:none;border-top:1px solid var(--line);padding-top:20px}
-.service li{font-size:.88rem;padding:6px 0 6px 22px;position:relative;color:var(--text)}
-.service li::before{content:"";position:absolute;left:0;top:14px;width:10px;height:1px;background:var(--gold-deep)}
+.services{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(6,auto);gap:0 24px}
+.service{grid-row:span 6;display:grid;grid-template-rows:subgrid;row-gap:0;padding:40px 36px 36px;background:#fff;border:1px solid var(--line);border-radius:var(--r);position:relative;transition:transform .35s,box-shadow .35s,border-color .35s}
+.service::before{content:"";position:absolute;left:36px;right:36px;top:-1px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+.service:hover{transform:translateY(-4px);box-shadow:0 30px 50px -32px rgba(16,20,28,.35);border-color:#e0d6c2}
+.service:hover::before{transform:scaleX(1)}
+.s-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
+.s-icon{width:56px;height:56px;border-radius:16px;background:var(--ink);display:grid;place-items:center}
+.s-icon svg{width:24px;height:24px;color:var(--gold)}
+.s-num{font-family:var(--serif);font-size:3rem;line-height:1;color:#e6ddc9;font-variant-numeric:lining-nums;transition:color .35s}
+.service:hover .s-num{color:var(--gold)}
+.service h3{font-size:1.95rem;margin-bottom:12px}
+.service p{color:var(--muted);font-size:.95rem;margin-bottom:26px}
+.s-inc{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--gold-deep);padding-top:22px;border-top:1px solid var(--line);margin-bottom:10px}
+.service ul{list-style:none;margin-bottom:30px}
+.service li{font-size:.9rem;padding:7px 0 7px 28px;position:relative;color:var(--text)}
+.service li svg{position:absolute;left:0;top:10px;width:16px;height:16px;color:var(--gold-deep)}
+.s-link{align-self:end;display:flex;align-items:center;gap:10px;font-size:.88rem;font-weight:500;color:var(--ink);border-top:1px solid var(--line);padding-top:20px}
+.s-link svg{width:16px;height:16px;color:var(--gold-deep);transition:transform .25s}
+.s-link:hover svg{transform:translateX(4px)}
+.s-link:hover{color:var(--gold-deep)}
 .extras{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;align-items:center}
 .extras span{font-size:.84rem;padding:8px 16px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:#fff}
 .extras strong{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;margin-right:8px;color:var(--text)}
@@ -352,8 +358,9 @@ footer{background:#0b0e14;color:var(--muted-light);padding:44px 0;font-size:.85r
   .hero-grid,.sec-head,.why-grid,.faq-grid,.c-grid{grid-template-columns:1fr;gap:50px}
   .visual{margin:0 auto}
   .services,.work-grid,.pk-grid{grid-template-columns:1fr}
-  .service{border-right:0;border-bottom:1px solid var(--line)}
-  .service:last-child{border-bottom:0}
+  .services{grid-template-rows:none;gap:20px}
+  .service{grid-row:auto;display:block}
+  .s-link{margin-top:6px}
   .process{grid-template-columns:1fr 1fr;gap:44px 0}
   .process::before{display:none}
   .pk-grid{max-width:520px;margin:0 auto}
@@ -480,50 +487,53 @@ footer{background:#0b0e14;color:var(--muted-light);padding:44px 0;font-size:.85r
     <div class="sec-head reveal">
       <div>
         <span class="eyebrow">Serviços</span>
-        <h2>Tudo o que a sua presença online precisa, <em>num só lugar</em>.</h2>
+        <h2>Três serviços, <em>uma só estratégia</em>.</h2>
       </div>
-      <p class="lead">Três áreas que funcionam melhor juntas: um site que transmite confiança, redes sociais que mantêm a relação com os clientes e publicidade que traz novas pessoas até si.</p>
+      <p class="lead">Um site que transmite confiança, redes sociais que mantêm os clientes por perto e publicidade que traz clientes novos. Pode contratar cada área em separado ou juntar tudo.</p>
     </div>
 
     <div class="services reveal">
       <article class="service">
-        <span class="s-num">01</span>
-        <div class="s-icon"><svg><use href="#i-web"/></svg></div>
+        <div class="s-top"><div class="s-icon"><svg><use href="#i-web"/></svg></div><span class="s-num">01</span></div>
         <h3>Criação de websites</h3>
-        <p>Sites rápidos, bonitos e fáceis de usar no telemóvel, pensados para transformar visitas em contactos.</p>
+        <p>Sites rápidos e elegantes, preparados para telemóvel e pensados para transformar visitas em contactos.</p>
+        <div class="s-inc">Inclui</div>
         <ul>
-          <li>Sites institucionais e de apresentação</li>
-          <li>Páginas de eventos e de campanhas</li>
-          <li>Lojas online</li>
-          <li>Domínio, alojamento e e-mail profissional</li>
-          <li>Otimização para o Google (SEO)</li>
+          <li><svg><use href="#i-check"/></svg>Sites de empresa e de apresentação</li>
+          <li><svg><use href="#i-check"/></svg>Páginas de eventos e de campanhas</li>
+          <li><svg><use href="#i-check"/></svg>Lojas online</li>
+          <li><svg><use href="#i-check"/></svg>Domínio, alojamento e e-mail profissional</li>
+          <li><svg><use href="#i-check"/></svg>Otimização para o Google (SEO)</li>
         </ul>
+        <a href="#contacto" class="s-link" data-serv="Website">Pedir orçamento para um site <svg><use href="#i-arrow"/></svg></a>
       </article>
       <article class="service">
-        <span class="s-num">02</span>
-        <div class="s-icon"><svg><use href="#i-social"/></svg></div>
+        <div class="s-top"><div class="s-icon"><svg><use href="#i-social"/></svg></div><span class="s-num">02</span></div>
         <h3>Gestão de redes sociais</h3>
-        <p>Uma presença regular e coerente no Instagram, Facebook e LinkedIn, com conteúdos que refletem a sua marca.</p>
+        <p>Presença regular no Instagram, Facebook e LinkedIn, com conteúdos que refletem a identidade da sua marca.</p>
+        <div class="s-inc">Inclui</div>
         <ul>
-          <li>Planeamento mensal de publicações</li>
-          <li>Design de publicações e stories</li>
-          <li>Redação de textos e legendas</li>
-          <li>Gestão de comentários e mensagens</li>
-          <li>Relatório mensal de resultados</li>
+          <li><svg><use href="#i-check"/></svg>Plano mensal de publicações</li>
+          <li><svg><use href="#i-check"/></svg>Design de publicações e stories</li>
+          <li><svg><use href="#i-check"/></svg>Textos e legendas</li>
+          <li><svg><use href="#i-check"/></svg>Resposta a comentários e mensagens</li>
+          <li><svg><use href="#i-check"/></svg>Relatório mensal simples</li>
         </ul>
+        <a href="#contacto" class="s-link" data-serv="Redes sociais">Pedir orçamento para redes <svg><use href="#i-arrow"/></svg></a>
       </article>
       <article class="service">
-        <span class="s-num">03</span>
-        <div class="s-icon"><svg><use href="#i-ads"/></svg></div>
+        <div class="s-top"><div class="s-icon"><svg><use href="#i-ads"/></svg></div><span class="s-num">03</span></div>
         <h3>Publicidade digital</h3>
-        <p>Campanhas no Meta (Facebook e Instagram) e no Google, com o orçamento que definir e o público que lhe interessa.</p>
+        <p>Campanhas no Facebook, Instagram e Google, com o orçamento que definir e dirigidas ao público certo.</p>
+        <div class="s-inc">Inclui</div>
         <ul>
-          <li>Definição de objetivos e públicos</li>
-          <li>Criação dos anúncios</li>
-          <li>Acompanhamento e ajustes semanais</li>
-          <li>Campanhas locais e sazonais</li>
-          <li>Relatórios claros, sem jargão</li>
+          <li><svg><use href="#i-check"/></svg>Definição de objetivos e públicos</li>
+          <li><svg><use href="#i-check"/></svg>Criação dos anúncios</li>
+          <li><svg><use href="#i-check"/></svg>Acompanhamento e ajustes semanais</li>
+          <li><svg><use href="#i-check"/></svg>Campanhas locais e sazonais</li>
+          <li><svg><use href="#i-check"/></svg>Relatórios claros, sem jargão</li>
         </ul>
+        <a href="#contacto" class="s-link" data-serv="Publicidade">Pedir orçamento para anúncios <svg><use href="#i-arrow"/></svg></a>
       </article>
     </div>
 
@@ -803,6 +813,10 @@ footer{background:#0b0e14;color:var(--muted-light);padding:44px 0;font-size:.85r
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
     document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
   } else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+
+  document.querySelectorAll('[data-serv]').forEach(function(a){
+    a.addEventListener('click',function(){var c=document.querySelector('input[name=servico][value="'+a.dataset.serv+'"]');if(c)c.checked=true});
+  });
 
   document.querySelectorAll('[data-pkg]').forEach(function(a){
     a.addEventListener('click',function(){document.getElementById('pacote').value=a.dataset.pkg});
