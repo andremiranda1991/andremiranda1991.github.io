@@ -507,6 +507,43 @@ footer{background:#0b0e14;color:var(--muted-light);padding:44px 0;font-size:.85r
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease, transform .9s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.reveal{transition-delay:var(--d,0s)}
+
+/* animações */
+.progress{position:fixed;left:0;top:0;height:2px;width:100%;z-index:80;background:linear-gradient(90deg,var(--gold-deep),var(--gold),#f3e2bb);transform-origin:0 50%;transform:scaleX(0)}
+header{transition:background .3s,box-shadow .3s,padding .3s,transform .45s cubic-bezier(.2,.7,.2,1)}
+header.hide{transform:translateY(-100%)}
+.hero .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .06em .14em 0;margin:-.08em -.06em -.14em 0}
+.hero .w>span{display:inline-block}
+@keyframes wordUp{from{transform:translateY(110%)}to{transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes lineGrow{from{width:0}to{width:28px}}
+@keyframes heroGlow{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-3%,2%) scale(1.06)}}
+@keyframes shim{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:no-preference){
+  .hero .w>span{animation:wordUp .9s cubic-bezier(.2,.75,.2,1) both}
+  .hero .hero-grid>div:first-child>.eyebrow{animation:fadeUp .8s .05s both}
+  .hero .hero-grid>div:first-child>.eyebrow::before{animation:lineGrow .8s .3s both}
+  .hero .hero-grid>div:first-child>p{animation:fadeUp .9s .75s both}
+  .hero-ctas{animation:fadeUp .9s .9s both}
+  .hero-trust{animation:fadeUp .9s 1.05s both}
+  .hero .visual{animation:fadeIn 1.4s .5s both}
+  .hero::before{animation:heroGlow 14s ease-in-out infinite}
+  .reveal .eyebrow::before{width:0;transition:width .8s .35s ease}
+  .reveal.in .eyebrow::before{width:28px}
+  .reveal.in h2 em{background:linear-gradient(100deg,var(--gold) 0 38%,#f6e7c4 50%,var(--gold) 62% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 1.8s .5s ease-out both}
+  .btn-gold{position:relative;overflow:hidden}
+  .btn-gold::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);transition:left .7s ease}
+  .btn-gold:hover::after{left:130%}
+  .btn svg{transition:transform .25s}
+  .btn:hover svg{transform:translateX(3px)}
+}
+.totop{position:fixed;right:22px;bottom:22px;z-index:60;width:46px;height:46px;border-radius:50%;background:var(--ink);border:1px solid rgba(201,169,110,.5);color:var(--gold);display:grid;place-items:center;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .35s,transform .35s,background .25s;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
+.totop svg{width:20px;height:20px}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:var(--gold);color:var(--ink)}
+
 
 /* responsive */
 @media (max-width:1020px){
@@ -577,6 +614,7 @@ footer{background:#0b0e14;color:var(--muted-light);padding:44px 0;font-size:.85r
   </defs>
 </svg>
 
+<div class="progress" aria-hidden="true"></div>
 <header id="top">
   <div class="wrap nav">
     <a href="#topo" class="brand" aria-label="Início">
@@ -600,7 +638,7 @@ footer{background:#0b0e14;color:var(--muted-light);padding:44px 0;font-size:.85r
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow">Presença digital para empresas e particulares</span>
-      <h1>Uma presença online <em>à altura</em> do seu negócio.</h1>
+      <h1><span class="w"><span style="animation-delay:0.15s">Uma</span></span> <span class="w"><span style="animation-delay:0.22s">presença</span></span> <span class="w"><span style="animation-delay:0.29s">online</span></span> <em><span class="w"><span style="animation-delay:0.36s">à</span></span> <span class="w"><span style="animation-delay:0.43s">altura</span></span></em> <span class="w"><span style="animation-delay:0.50s">do</span></span> <span class="w"><span style="animation-delay:0.57s">seu</span></span> <span class="w"><span style="animation-delay:0.64s">negócio.</span></span></h1>
       <p>Websites que transmitem confiança, redes sociais sempre ativas e publicidade que chega a quem interessa. Trato de tudo por si, com um acompanhamento próximo do primeiro esboço aos primeiros resultados.</p>
       <div class="hero-ctas">
         <a href="#contacto" class="btn btn-gold">Pedir orçamento gratuito <svg><use href="#i-arrow"/></svg></a>
@@ -1039,6 +1077,7 @@ footer{background:#0b0e14;color:var(--muted-light);padding:44px 0;font-size:.85r
     <nav><a href="#servicos">Serviços</a><a href="#pacotes">Pacotes</a><a href="privacidade.html">Privacidade</a><a href="#contacto">Contacto</a></nav>
   </div>
 </footer>
+<a href="#topo" class="totop" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
 
 <script>
 (function(){
@@ -1054,6 +1093,37 @@ footer{background:#0b0e14;color:var(--muted-light);padding:44px 0;font-size:.85r
   document.querySelectorAll('#menu a').forEach(function(a){
     a.addEventListener('click',function(){document.body.classList.remove('menu-open');btn.setAttribute('aria-expanded','false')});
   });
+
+  /* animações: entrada escalonada, contadores, progresso, cabeçalho e voltar ao topo */
+  (function(){
+    var groups=['.services','.process','.work-grid','.pk-grid','.faq-list','.why-list','.stats','.ex-list','.next ol','.aud-grid','.pk-note'];
+    groups.forEach(function(sel){
+      document.querySelectorAll(sel).forEach(function(g){
+        g.classList.remove('reveal');
+        [].slice.call(g.children).forEach(function(c,i){c.classList.add('reveal');c.style.setProperty('--d',(i*0.09).toFixed(2)+'s')});
+      });
+    });
+    var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var stats=document.querySelector('.stats');
+    if(stats&&!still&&'IntersectionObserver' in window){
+      var nums=[].slice.call(stats.querySelectorAll('strong')).map(function(el){var m=el.textContent.match(/^(\d+)(.*)$/);return m?{el:el,to:+m[1],suf:m[2]}:null}).filter(Boolean);
+      nums.forEach(function(n){n.el.textContent='0'+n.suf});
+      var so=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;so.disconnect();var t0=performance.now();
+        (function step(t){var k=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-k,3);nums.forEach(function(n){n.el.textContent=Math.round(n.to*e)+n.suf});if(k<1)requestAnimationFrame(step)})(t0);
+      },{threshold:.4});
+      so.observe(stats);
+    }
+    var bar=document.querySelector('.progress'), top=document.querySelector('.totop'), hd=document.getElementById('top'), last=0, ticking=false;
+    function upd(){
+      var y=window.scrollY, h=document.documentElement.scrollHeight-window.innerHeight;
+      if(bar)bar.style.transform='scaleX('+(h>0?y/h:0)+')';
+      if(top)top.classList.toggle('show',y>900);
+      if(hd&&!document.body.classList.contains('menu-open')){hd.classList.toggle('hide',y>last&&y>400);}
+      last=y; ticking=false;
+    }
+    window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});
+    upd();
+  })();
 
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
